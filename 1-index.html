@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6f43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>أولاد الشيخ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f5f2;color:#1d2b22;font-size:16px;padding-bottom:78px}
+header{background:#1f6f43;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px}header small{opacity:.85}
+main{padding:12px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d5ddd6;display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 2px;font-size:12px;color:#5b6b60;min-height:58px;font-family:inherit}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:#1f6f43;font-weight:700;background:#eaf4ee}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px #0001}
+.stat span{display:block;font-size:13px;color:#5b6b60}.stat b{font-size:24px}
+.stat.warn b{color:#c0392b}.stat.ok b{color:#1f6f43}
+button.btn{background:#1f6f43;color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-family:inherit;min-height:48px}
+button.btn.sec{background:#e3ebe5;color:#1f6f43}
+button.btn.red{background:#c0392b}
+button.btn.full{width:100%}
+button.sm{padding:8px 12px;min-height:40px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c7d1c9;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;margin-top:4px}
+label{display:block;font-size:14px;color:#44554a;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1ee}
+.item:last-child{border:0}.item .t{flex:1;min-width:0}.item .t b{display:block}.item .t small{color:#5b6b60}
+.av{width:52px;height:52px;border-radius:10px;background:#dfe8e1;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.cls{display:inline-block;min-width:26px;text-align:center;border-radius:8px;padding:2px 8px;color:#fff;font-weight:700;font-size:14px}
+.cA{background:#1f6f43}.cB{background:#d68910}.cC{background:#7f8c8d}
+.tag{font-size:12px;background:#eef3ef;border-radius:8px;padding:2px 8px;color:#44554a}
+.tag.done{background:#d5f0df;color:#1f6f43}.tag.debt{background:#fde3df;color:#c0392b}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.days button{flex:none;border:1px solid #c7d1c9;background:#fff;border-radius:20px;padding:9px 14px;font-family:inherit;font-size:15px;min-height:42px}
+.days button.on{background:#1f6f43;color:#fff;border-color:#1f6f43}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{margin:0;border:1px solid #c7d1c9;border-radius:20px;padding:8px 12px;display:flex;align-items:center;gap:6px;font-size:15px;color:#1d2b22}
+.chk input{width:auto;margin:0}
+.sheet{position:fixed;inset:0;background:#0006;z-index:20;display:flex;align-items:flex-end}
+.sheet>div{background:#f3f5f2;width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px;max-width:640px;margin:auto}
+.sheet h3{margin:0 0 6px}
+.bad{background:#fde3df;color:#9b2a1d;border-radius:10px;padding:10px;margin-top:8px}
+.good{background:#d5f0df;color:#17583a;border-radius:10px;padding:10px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid #eef1ee;text-align:right}
+.muted{color:#5b6b60;font-size:14px}.empty{text-align:center;color:#5b6b60;padding:20px}
+.photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+#printArea{display:none}.noprint{}
+.hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;border:0;border-radius:14px;padding:16px 6px;font-family:inherit;font-size:15px;color:#1d2b22;box-shadow:0 1px 3px #0001;min-height:84px}
+.hbtn b{font-size:26px;font-weight:400}
+.tbl th{background:#eaf4ee;font-size:13px}
+.tbl td,.tbl th{padding:8px 4px}
+.ptitle{text-align:center;margin:0 0 4px}
+@media print{body{background:#fff;padding:0}body>*:not(#printArea){display:none!important}#printArea{display:block;padding:8mm;font-size:13px}#printArea table{width:100%;border-collapse:collapse}#printArea td,#printArea th{border:1px solid #999;padding:5px;text-align:right}#printArea th{background:#eee}}
+</style>
+</head>
+<body>
+<header><h1>🥒 أولاد الشيخ</h1><small id="sub"></small></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="modal"></div>
+<div id="printArea"></div>
+<script>
+const DAYS=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]; // index = getDay()
+const WORK=[6,0,1,2,3,4]; // السبت..الخميس
+const K='mandoub_v1';
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+ S=S||{};S.customers=S.customers||[];S.visits=S.visits||[];S.payments=S.payments||[];S.invoices=S.invoices||[];S.returns=S.returns||[];S.invSeq=S.invSeq||0;S.days=S.days||{};S.set=S.set||{A:3000,B:1000,stale:7};
+ if(!S.products)S.products=DEFAULT_PRODUCTS.map(p=>({id:uid(),name:p[0],kg:p[1],price:p[2],unit:p[3]||"bucket"}));}
+const DEFAULT_PRODUCTS=[["مخلل مشكل",4,90],["فلفل بلدي",2.5,90],["فلفل مكسيكي",3,105],["بصل",4,240],["ليمون معصفر",5,200],["ليمون أخضر",5,200],["خيار بلدي",4,135],["زيتون أخضر",4,450],["زيتون دولسي",4,450],["زيتون مفدغ",4.5,450],["زيتون أسمر",4,450],["زيتون شرائح",4,460],["زيتون طبيعي",4,540],["خيار سوري",10,350],["لفت سوري",5,100],["كرتونة مخلل سوري",0,550,"carton"]];
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert("المساحة امتلت. اعمل نسخة احتياطية وامسح صور قديمة.")}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{v=parseFloat(String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));return isNaN(v)?0:v};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("en-US");
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const dow=s=>new Date(s+"T12:00:00").getDay();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+load();
+const cust=id=>S.customers.find(c=>c.id===id);
+function daysAgo(s){return Math.floor((new Date(today()+"T12:00:00")-new Date(s+"T12:00:00"))/864e5)}
+
+// ---- computations
+function sales(id,days){const lim=days?dstr(new Date(Date.now()-days*864e5)):"";return S.visits.filter(v=>v.cid===id&&v.date>=lim).reduce((a,v)=>a+num(v.sale),0)+S.invoices.filter(v=>v.cid===id&&v.date>=lim).reduce((a,v)=>a+num(v.total),0)-S.returns.filter(v=>v.cid===id&&v.date>=lim).reduce((a,v)=>a+num(v.value),0)}
+function balance(id){const c=cust(id);return num(c&&c.opening)+S.visits.filter(v=>v.cid===id).reduce((a,v)=>a+num(v.sale)-num(v.cash),0)+S.invoices.filter(v=>v.cid===id).reduce((a,v)=>a+num(v.total)-num(v.paid),0)-S.returns.filter(r=>r.cid===id).reduce((a,r)=>a+num(r.value)-num(r.refund),0)-S.payments.filter(p=>p.cid===id).reduce((a,p)=>a+num(p.amount),0)}
+function suggest(id){const t=sales(id,30);return t>=S.set.A?"A":t>=S.set.B?"B":"C"}
+function cls(c){return c.clsManual||suggest(c.id)}
+function topProduct(id){const m={};S.visits.filter(v=>v.cid===id).forEach(v=>{if(v.items&&v.items.length)v.items.forEach(i=>m[i.name]=(m[i.name]||0)+num(i.qty));else if(v.product)m[v.product]=(m[v.product]||0)+(num(v.buckets)||1)});S.invoices.filter(v=>v.cid===id).forEach(v=>v.items.forEach(i=>m[i.name]=(m[i.name]||0)+num(i.qty)));const k=Object.keys(m).sort((a,b)=>m[b]-m[a]);return k[0]||""}
+function lastVisit(id){const d=S.visits.filter(v=>v.cid===id&&v.done).map(v=>v.date).sort().pop();return d||""}
+function visit(cid,date){return S.visits.find(v=>v.cid===cid&&v.date===date)}
+
+// ---- UI state
+let tab="dash",selDay=dow(today()),custQ="",custF="";
+const tabs=[["dash","🏠","الرئيسية"],["today","🗺️","الخط"],["cust","👥","العملاء"],["inv","🧾","الفواتير"],["close","🧮","التقفيل"],["more","⚙️","المزيد"]];
+function render(){
+ $("#sub").textContent=DAYS[new Date().getDay()]+" "+today()+" · "+S.customers.length+" عميل · "+S.invoices.length+" فاتورة";
+ $("#nav").innerHTML=tabs.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join("");
+ $("#app").innerHTML=({dash,today:viewToday,cust:viewCust,inv:viewInv,close:viewClose,more:viewMore})[tab]();
+}
+function go(t){tab=t;render();scrollTo(0,0)}
+function modal(h){$("#modal").innerHTML=h?`<div class="sheet" onclick="if(event.target===this)modal('')"><div>${h}</div></div>`:""}
+
+// ---- dashboard
+function dash(){
+ const t=today(),vs=S.visits.filter(v=>v.date===t);
+ const ivs=S.invoices.filter(v=>v.date===t);const sale=vs.reduce((a,v)=>a+num(v.sale),0)+ivs.reduce((a,v)=>a+num(v.total),0),cash=vs.reduce((a,v)=>a+num(v.cash),0)+ivs.reduce((a,v)=>a+num(v.paid),0);
+ const del=vs.reduce((a,v)=>a+num(v.buckets),0);
+ const debt=S.customers.reduce((a,c)=>a+Math.max(0,balance(c.id)),0);
+ const plan=S.customers.filter(c=>(c.days||[]).includes(dow(t)));
+ const done=plan.filter(c=>{const v=visit(c.id,t);return v&&v.done}).length;
+ const stale=S.customers.filter(c=>{const l=lastVisit(c.id);return !l||daysAgo(l)>=S.set.stale}).sort((a,b)=>(lastVisit(a.id)||"").localeCompare(lastVisit(b.id)||""));
+ return `<div class="grid">
+ <div class="stat"><span>مبيعات اليوم</span><b>${fmt(sale)}</b></div>
+ <div class="stat ok"><span>كاش اليوم</span><b>${fmt(cash)}</b></div>
+ <div class="stat"><span>جرادل مسلّمة اليوم</span><b>${fmt(del)}</b></div>
+ <div class="stat"><span>زيارات اليوم</span><b>${done}/${plan.length}</b></div>
+ </div><div class="grid" style="margin:12px 0"><div class="stat warn"><span>إجمالي الآجل عند الزبائن</span><b>${fmt(debt)} ج</b></div><div class="stat warn"><span>الفارغ الآجل (جرادل)</span><b>${fmt(totalEmpties())}</b></div></div>
+ ${lowList().length?`<div class="card" style="border:2px solid #d68910"><h2>⚠️ تنبيه المخزون</h2>${lowList().map(p=>`<div class="item" onclick="go('inv');iv='prod';render()"><div class="t"><b>${esc(p.name)}</b><small>المتبقي ${fmt(p.stock)} · حد التنبيه ${fmt(p.min||0)}</small></div><span class="tag ${stockState(p)==="out"?"debt":""}">${stockState(p)==="out"?"خلصان":"قليل"}</span></div>`).join("")}</div>`:""}
+ <div class="card"><h2>⏰ زبائن مهملين (من ${S.set.stale} أيام أو أكتر)</h2>
+ ${stale.length?stale.slice(0,8).map(c=>`<div class="item" onclick="openCust('${c.id}')"><div class="t"><b>${esc(c.shop||c.name)}</b><small>${lastVisit(c.id)?"آخر زيارة من "+daysAgo(lastVisit(c.id))+" يوم":"لم يزر بعد"}</small></div><span class="cls c${cls(c)}">${cls(c)}</span></div>`).join(""):'<div class="empty">كل الزبائن اتزاروا مؤخرًا 👌</div>'}</div>
+ ${S.customers.length?"":`<div class="card"><h2>ابدأ من هنا</h2><p class="muted">ضيف أول زبون من تبويب «العملاء»، وحدد أيام الخط بتاعه.</p><button class="btn full" onclick="go('cust');editCust()">+ زبون جديد</button></div>`}`;
+}
+
+// ---- today's route
+function viewToday(){
+ const t=today();
+ const list=S.customers.filter(c=>(c.days||[]).includes(selDay));
+ const isToday=selDay===dow(t);
+ return `<div class="days">${WORK.map(d=>`<button class="${d===selDay?"on":""}" onclick="selDay=${d};render()">${DAYS[d]}${d===dow(t)?" •":""}</button>`).join("")}</div>
+ <div class="card"><h2>خط ${DAYS[selDay]} ${isToday?"(النهاردة)":""} — ${list.length} زبون</h2>
+ <button class="btn full" style="margin-bottom:10px" onclick="invForm()">🧾 فاتورة جديدة</button>${isToday?"":'<p class="muted">الزيارات بتتسجل على خط النهاردة بس. الفاتورة بتتسجل بتاريخ النهاردة.</p>'}
+ ${list.length?list.map(c=>{const v=isToday?visit(c.id,t):null,b=balance(c.id);return `<div class="item" onclick="${isToday?`openVisit('${c.id}')`:`openCust('${c.id}')`}">${av(c)}<div class="t"><b>${esc(c.shop||c.name)}</b><small>${esc(c.name)} ${c.address?"· "+esc(c.address):""}</small><div>${v&&v.done?'<span class="tag done">✔ تمت الزيارة</span> ':""}${b>0?`<span class="tag debt">آجل ${fmt(b)}</span>`:""}</div></div><span class="cls c${cls(c)}">${cls(c)}</span></div>`}).join(""):'<div class="empty">مفيش زبائن على اليوم ده. حدد الأيام من ملف الزبون.</div>'}</div>`;
+}
+function dayBox(){const t=today(),d=S.days[t]||{};
+ return `<div class="row" style="margin-bottom:8px"><div><label style="margin:0">جرادل خدتها الصبح</label><input id="dOut" type="number" inputmode="decimal" value="${d.out||""}" onchange="setDay('out',this.value)"></div><div><label style="margin:0">وزن الأكياس الخارج (كجم)</label><input id="dW" type="number" inputmode="decimal" value="${d.weight||""}" onchange="setDay('weight',this.value)"></div></div>`}
+function setDay(k,v){const t=today();S.days[t]=S.days[t]||{};S.days[t][k]=num(v);save()}
+function av(c){return c.photo?`<img class="av" src="${c.photo}">`:`<div class="av">🏪</div>`}
+
+// ---- customers
+function viewCust(){
+ let l=S.customers.filter(c=>(!custF||cls(c)===custF)&&(!custQ||(c.name+c.shop+c.phone+c.address).includes(custQ)));
+ l.sort((a,b)=>sales(b.id,30)-sales(a.id,30));
+ return `<div class="row"><input placeholder="🔍 بحث بالاسم أو المحل أو التليفون" value="${esc(custQ)}" oninput="custQ=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=document.querySelector('input[placeholder^=\\'🔍\\']');i.focus();i.setSelectionRange(99,99)},300)"><button class="btn" style="flex:none" onclick="editCust()">+ جديد</button></div>
+ <div class="days" style="margin-top:8px">${["","A","B","C"].map(f=>`<button class="${custF===f?"on":""}" onclick="custF='${f}';render()">${f||"الكل"}</button>`).join("")}</div>
+ ${(()=>{const row=c=>{const b=balance(c.id);return `<div class="item" onclick="openCust('${c.id}')">${av(c)}<div class="t"><b>${esc(c.shop||c.name)}</b><small>${esc(c.name)} · مبيعات 30 يوم: ${fmt(sales(c.id,30))}</small>${b>0?`<div><span class="tag debt">آجل ${fmt(b)}</span></div>`:""}</div><span class="cls c${cls(c)}">${cls(c)}</span></div>`};
+ const gs=[...WORK.map(d=>[DAYS[d]+(d===dow(today())?" • النهاردة":""),l.filter(c=>(c.days||[]).includes(d))]),["بدون خط",l.filter(c=>!(c.days||[]).length)]].filter(g=>g[1].length);
+ return gs.map(g=>`<div class="card"><h2>🗓️ ${g[0]} (${g[1].length})</h2>${g[1].map(row).join("")}</div>`).join("")||'<div class="card"><div class="empty">مفيش عملاء</div></div>'})()}`;
+}
+function openCust(id){
+ const c=cust(id),b=balance(id),vs=S.visits.filter(v=>v.cid===id).sort((a,b)=>b.date.localeCompare(a.date));
+ modal(`<h3>${esc(c.shop||c.name)} <span class="cls c${cls(c)}">${cls(c)}</span></h3>
+ ${c.photo?`<img class="photo" src="${c.photo}">`:""}
+ <div class="card" style="margin-top:10px"><div>👤 ${esc(c.name)}</div>
+ ${c.phone?`<div style="margin-top:6px">📞 <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div>`:""}
+ ${c.address?`<div style="margin-top:6px">📍 ${esc(c.address)}</div>`:""}
+ <div style="margin-top:6px">🗓️ الخط: ${(c.days||[]).map(d=>DAYS[d]).join("، ")||"غير محدد"}</div>
+ <div style="margin-top:6px">🪣 فوارغ عليه: ${fmt(emptiesOwed(id))} جردل</div>
+ <div style="margin-top:6px">⭐ أكثر صنف: ${esc(topProduct(id)||"—")}</div>
+ <div style="margin-top:6px">💰 مبيعات 30 يوم: ${fmt(sales(id,30))} · إجمالي: ${fmt(sales(id))}</div>
+ <div style="margin-top:6px">التصنيف المقترح: ${suggest(id)} ${c.clsManual?"(إنت مختار "+c.clsManual+")":""}</div></div>
+ <div class="card"><h2>الآجل: <span style="color:${b>0?"#c0392b":"#1f6f43"}">${fmt(b)} ج</span></h2>
+ <button class="btn full" onclick="payForm('${id}')">تسجيل دفعة</button></div>
+ ${S.invoices.some(v=>v.cid===id)?`<div class="card"><h2>🧾 الفواتير</h2>${S.invoices.filter(v=>v.cid===id).slice(-5).reverse().map(v=>`<div class="item" onclick="invView('${v.id}')"><div class="t"><b>فاتورة ${v.no} · ${v.date}</b><small>${fmt(v.total)} ج · مدفوع ${fmt(v.paid)}</small></div></div>`).join("")}</div>`:""}
+ ${S.returns.some(v=>v.cid===id)?`<div class="card"><h2>↩️ المرتجعات</h2>${S.returns.filter(v=>v.cid===id).slice(-5).reverse().map(v=>`<div class="item" onclick="retView('${v.id}')"><div class="t"><b>مرتجع · ${v.date}</b><small>${fmt(v.value)} ج · فارغ ${fmt(num(v.emptyBack))}</small></div></div>`).join("")}</div>`:""}
+ <div class="card"><h2>آخر الزيارات والدفعات</h2>${vs.slice(0,8).map(v=>`<div class="item"><div class="t"><b>${v.date} ${v.done?"✔":""}</b><small>${v.product?esc(v.product)+" · ":""}${num(v.buckets)?v.buckets+" جردل · ":""}بيع ${fmt(num(v.sale))} · كاش ${fmt(num(v.cash))}${v.note?"<br>📝 "+esc(v.note):""}</small></div></div>`).join("")||'<div class="empty">لا يوجد</div>'}
+ ${S.payments.filter(p=>p.cid===id).slice(-5).reverse().map(p=>`<div class="item"><div class="t"><b>${p.date} دفعة ${fmt(p.amount)}</b></div></div>`).join("")}</div>
+ <div class="row"><button class="btn" onclick="editCust('${id}')">تعديل</button><button class="btn sec" onclick="modal('')">إغلاق</button></div>`);
+}
+let tmpPhoto;
+function editCust(id){
+ const c=id?cust(id):{days:[]};tmpPhoto=c.photo||"";
+ modal(`<h3>${id?"تعديل زبون":"زبون جديد"}</h3>
+ <label>اسم الزبون</label><input id="f_name" value="${esc(c.name)}">
+ <label>اسم المحل</label><input id="f_shop" value="${esc(c.shop)}">
+ <label>التليفون</label><input id="f_phone" type="tel" inputmode="tel" value="${esc(c.phone)}">
+ <label>العنوان</label><input id="f_addr" value="${esc(c.address)}">
+ <label>صورة المحل</label><input type="file" accept="image/*" capture="environment" onchange="pickPhoto(this)"><div id="pv">${tmpPhoto?`<img class="photo" src="${tmpPhoto}">`:""}</div>
+ <label>أيام الخط</label><div class="chk">${WORK.map(d=>`<label><input type="checkbox" class="f_day" value="${d}" ${(c.days||[]).includes(d)?"checked":""}>${DAYS[d]}</label>`).join("")}</div>
+ <label>التصنيف</label><select id="f_cls"><option value="">تلقائي حسب المبيعات</option>${["A","B","C"].map(x=>`<option ${c.clsManual===x?"selected":""}>${x}</option>`).join("")}</select>
+ <label>رصيد آجل سابق (لو عليه فلوس قبل التطبيق)</label><input id="f_open" type="number" inputmode="decimal" value="${c.opening||""}">
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="saveCust('${id||""}')">حفظ</button><button class="btn sec" onclick="${id?`openCust('${id}')`:"modal('')"}">إلغاء</button></div>
+ ${id?`<button class="btn red full sm" style="margin-top:10px" onclick="delCust('${id}')">حذف الزبون</button>`:""}`);
+}
+function pickPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=480,k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);tmpPhoto=cv.toDataURL("image/jpeg",.7);$("#pv").innerHTML=`<img class="photo" src="${tmpPhoto}">`};im.src=r.result};r.readAsDataURL(f)}
+function saveCust(id){
+ const name=$("#f_name").value.trim(),shop=$("#f_shop").value.trim();
+ if(!name&&!shop){alert("اكتب اسم الزبون أو المحل");return}
+ const c=id?cust(id):{id:uid()};
+ Object.assign(c,{name,shop,phone:$("#f_phone").value.trim(),address:$("#f_addr").value.trim(),photo:tmpPhoto,days:[...document.querySelectorAll(".f_day:checked")].map(x=>+x.value),clsManual:$("#f_cls").value,opening:num($("#f_open").value)});
+ if(!id)S.customers.push(c);save();modal("");render();
+}
+function delCust(id){if(confirm("متأكد؟ هيتحذف الزبون وكل زياراته.")){S.customers=S.customers.filter(c=>c.id!==id);S.visits=S.visits.filter(v=>v.cid!==id);S.payments=S.payments.filter(p=>p.cid!==id);save();modal("");render()}}
+function payForm(id){modal(`<h3>دفعة من ${esc(cust(id).shop||cust(id).name)}</h3><p class="muted">الآجل الحالي: ${fmt(balance(id))} ج</p><label>المبلغ</label><input id="p_amt" type="number" inputmode="decimal"><div class="row" style="margin-top:14px"><button class="btn" onclick="savePay('${id}')">حفظ</button><button class="btn sec" onclick="openCust('${id}')">إلغاء</button></div>`)}
+function savePay(id){const a=num($("#p_amt").value);if(a<=0){alert("اكتب مبلغ");return}S.payments.push({id:uid(),cid:id,date:today(),amount:a});save();openCust(id);render()}
+
+// ---- visit
+let vItems=[],saleManual=false;
+function openVisit(cid){
+ const c=cust(cid),t=today(),v=visit(cid,t)||{},b=balance(cid);
+ vItems=(v.items||[]).map(x=>({...x}));saleManual=!!v.saleManual;
+ const f=(k,l,u)=>`<div><label>${l}</label><input id="v_${k}" type="number" inputmode="decimal" value="${v[k]||""}" placeholder="${u||0}"></div>`;
+ modal(`<h3>${esc(c.shop||c.name)} <span class="cls c${cls(c)}">${cls(c)}</span></h3>
+ <p class="muted">${esc(c.name)} ${c.phone?`· <a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`:""} ${b>0?`· <b style="color:#c0392b">آجل سابق ${fmt(b-(num(v.sale)-num(v.cash)))}</b>`:""}</p>
+ <div class="card" style="margin-top:10px"><h2>الأصناف المباعة</h2>
+ <div id="v_items"></div>
+ <label>إضافة صنف</label><select id="v_prod"><option value="">اختار الصنف...</option>${S.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.unit==="carton"?"كرتونة":"صافي "+fmt(p.kg)+" كجم"} — ${fmt(p.price)} ج</option>`).join("")}</select>
+ <div class="row" style="margin-top:8px"><input id="v_qty" type="number" inputmode="decimal" placeholder="العدد" value="1"><button class="btn sec" style="flex:none" onclick="addItem()">+ إضافة</button></div></div>
+ <div class="card"><h2>تسليم وحساب</h2><div class="row">${f("buckets","جرادل مسلّمة")}${f("weight","وزن الكيس (كجم)")}</div><div class="row">${f("sale","قيمة البيع (ج)")}${f("cash","كاش مستلم (ج)")}</div><p class="muted" id="v_hint"></p></div>
+ <div class="card"><h2>مرتجع</h2><div class="row">${f("emptyBack","جرادل فاضية")}${f("fullBack","جرادل كاملة")}</div></div>
+ <label>ملاحظة</label><textarea id="v_note" rows="2">${esc(v.note||"")}</textarea>
+ <button class="btn sec full" style="margin-top:12px" onclick="invForm('${cid}')">🧾 فاتورة جديدة للعميل ده</button>
+ <div class="row" style="margin-top:10px"><button class="btn" onclick="saveVisit('${cid}')">✔ تمت الزيارة</button><button class="btn sec" onclick="modal('')">إغلاق</button></div>
+ ${v.done?`<button class="btn red full sm" style="margin-top:10px" onclick="delVisit('${cid}')">إلغاء الزيارة</button>`:""}`);
+ drawItems(false);
+ $("#v_sale").oninput=()=>{saleManual=true;hint()};
+}
+function addItem(){const id=$("#v_prod").value,q=num($("#v_qty").value);if(!id||q<=0){alert("اختار صنف واكتب العدد");return}
+ const p=S.products.find(x=>x.id===id),e=vItems.find(x=>x.pid===id&&x.price===p.price);
+ if(e)e.qty+=q;else vItems.push({pid:id,name:p.name,kg:p.kg,price:p.price,unit:p.unit,qty:q});
+ $("#v_prod").value="";$("#v_qty").value=1;drawItems(true)}
+function chgItem(i,d){vItems[i].qty=Math.max(0,vItems[i].qty+d);if(vItems[i].qty<=0)vItems.splice(i,1);drawItems(true)}
+function itemKg(i,v){vItems[i].kg=num(v);drawItems(true)}
+function itemPrice(i,v){vItems[i].price=num(v);drawItems(true)}
+function drawItems(recalc){
+ $("#v_items").innerHTML=vItems.length?vItems.map((x,i)=>`<div class="item" style="flex-wrap:wrap"><div class="t"><b>${esc(x.name)}</b><small>${x.unit==="carton"?"كرتونة":"صافي "+fmt(x.kg)+" كجم"} · الإجمالي ${fmt(x.qty*x.price)} ج</small></div><button class="btn sec sm" onclick="chgItem(${i},-1)">−</button><b style="flex:none;min-width:30px;text-align:center">${fmt(x.qty)}</b><button class="btn sec sm" onclick="chgItem(${i},1)">+</button><div style="flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><small>سعر الوحدة (ج):</small><input type="number" inputmode="decimal" value="${x.price}" onchange="itemPrice(${i},this.value)" style="margin:0;width:90px">${x.unit==="carton"?"":`<small>الوزن (كجم):</small><input type="number" inputmode="decimal" value="${x.kg}" onchange="itemKg(${i},this.value)" style="margin:0;width:80px">`}</div></div>`).join(""):'<div class="muted">لسه مفيش أصناف. اختار من القائمة تحت.</div>';
+ if(recalc){const tot=vItems.reduce((a,x)=>a+x.qty*x.price,0),bk=vItems.filter(x=>x.unit!=="carton").reduce((a,x)=>a+x.qty,0),w=vItems.filter(x=>x.unit!=="carton").reduce((a,x)=>a+x.qty*x.kg,0);
+  $("#v_buckets").value=bk||"";$("#v_weight").value=w||"";if(!saleManual)$("#v_sale").value=tot||""}
+ hint()}
+function hint(){const tot=vItems.reduce((a,x)=>a+x.qty*x.price,0),h=$("#v_hint");if(!h)return;
+ h.innerHTML=vItems.length?(saleManual&&num($("#v_sale").value)!==tot?`⚠️ القيمة معدّلة يدويًا (حسب الأصناف ${fmt(tot)} ج). <a href="#" onclick="saleManual=false;drawItems(true);return false">رجّع الحساب التلقائي</a>`:`القيمة محسوبة من الأصناف: ${fmt(tot)} ج. تقدر تعدّل سعر أي صنف أو القيمة الكلية.`):""}
+function saveVisit(cid){const t=today();let v=visit(cid,t);if(!v){v={id:uid(),cid,date:t};S.visits.push(v)}else stockAdj(v.items,1)
+ ["buckets","weight","sale","cash","emptyBack","fullBack"].forEach(k=>v[k]=num($("#v_"+k).value));v.items=vItems;stockAdj(vItems,-1);v.saleManual=saleManual;v.product=vItems.map(x=>x.name).join("، ");v.note=$("#v_note").value.trim();v.done=true;save();modal("");render()}
+function delVisit(cid){stockAdj((visit(cid,today())||{}).items,1);S.visits=S.visits.filter(v=>!(v.cid===cid&&v.date===today()));save();modal("");render()}
+
+// ---- settlement
+function viewClose(){
+ const t=today(),d=S.days[t]||{},vs=S.visits.filter(v=>v.date===t);
+ const sum=k=>vs.reduce((a,v)=>a+num(v[k]),0);
+ const out=num(d.out),deliv=sum("buckets"),fullB=sum("fullBack"),emptyB=sum("emptyBack"),cash=sum("cash"),sale=sum("sale"),wDel=sum("weight");
+ const expFull=out-deliv+fullB;
+ const c=d.close||{};
+ const has=d.closed;
+ let res="";
+ if(has){
+  const df=num(c.full)-expFull,de=num(c.empty)-emptyB,dc=num(c.cash)-cash;
+  const line=(l,x,u)=>x===0?`<div>✔ ${l}: مطابق</div>`:`<div>⚠️ ${l}: ${x>0?"زيادة":"عجز"} ${fmt(Math.abs(x))} ${u}</div>`;
+  const ok=!df&&!de&&!dc;
+  res=`<div class="${ok?"good":"bad"}"><b>${ok?"التقفيل مظبوط ✅":"فيه فرق في التقفيل"}</b>${line("جرادل كاملة معاك",df,"جردل")}${line("جرادل فاضية",de,"جردل")}${line("الكاش",dc,"ج")}</div>`;
+ }
+ return `<div class="card"><h2>ملخص ${DAYS[dow(t)]} ${t}</h2>
+ <table><tr><td>جرادل خدتها الصبح</td><td><b>${fmt(out)}</b></td></tr>
+ <tr><td>جرادل مسلّمة للزبائن</td><td><b>${fmt(deliv)}</b></td></tr>
+ <tr><td>وزن الأكياس المسلّمة</td><td><b>${fmt(wDel)} كجم</b></td></tr>
+ <tr><td>جرادل كاملة مرتجعة من الزبائن</td><td><b>${fmt(fullB)}</b></td></tr>
+ <tr><td>جرادل فاضية مستلمة</td><td><b>${fmt(emptyB)}</b></td></tr>
+ <tr><td>قيمة المبيعات</td><td><b>${fmt(sale)} ج</b></td></tr>
+ <tr><td>كاش مستلم</td><td><b>${fmt(cash)} ج</b></td></tr>
+ <tr><td>آجل اليوم</td><td><b>${fmt(sale-cash)} ج</b></td></tr></table></div>
+ <div class="card"><h2>الجرد الفعلي آخر اليوم</h2>
+ <label>جرادل خدتها الصبح (اختياري)</label><input type="number" inputmode="decimal" value="${d.out||""}" onchange="setDay('out',this.value);render()">
+ <p class="muted">المفروض يفضل معاك ${fmt(expFull)} جردل كامل (${fmt(out)} − ${fmt(deliv)} + ${fmt(fullB)}).</p>
+ <div class="row"><div><label>جرادل كاملة معاك</label><input id="c_full" type="number" inputmode="decimal" value="${c.full??""}"></div><div><label>جرادل فاضية معاك</label><input id="c_empty" type="number" inputmode="decimal" value="${c.empty??""}"></div></div>
+ <label>الكاش اللي في إيدك (ج)</label><input id="c_cash" type="number" inputmode="decimal" value="${c.cash??""}">
+ <button class="btn full" style="margin-top:12px" onclick="closeDay()">احسب التقفيل</button>${res}</div>
+ <div class="card"><h2>تفاصيل الزبائن</h2>${vs.length?vs.map(v=>{const c=cust(v.cid);return `<div class="item"><div class="t"><b>${esc(c?c.shop||c.name:"محذوف")}</b><small>${num(v.buckets)} جردل · بيع ${fmt(num(v.sale))} · كاش ${fmt(num(v.cash))} · فاضي ${num(v.emptyBack)} · كامل ${num(v.fullBack)}</small></div></div>`}).join(""):'<div class="empty">لسه مفيش زيارات النهاردة</div>'}</div>`;
+}
+function closeDay(){const t=today();S.days[t]=S.days[t]||{};S.days[t].close={full:num($("#c_full").value),empty:num($("#c_empty").value),cash:num($("#c_cash").value)};S.days[t].closed=true;save();render()}
+
+// ---- more / backup
+function viewMore(){
+ return `<div class="card"><h2>💾 نسخة احتياطية</h2><p class="muted">بياناتك محفوظة على الموبايل ده بس. خد نسخة كل فترة وابعتها لنفسك.</p>
+ <button class="btn full" onclick="exportData()">تنزيل نسخة (JSON)</button>
+ <label>استرجاع من نسخة</label><input type="file" accept=".json,application/json" onchange="importData(this)"></div>
+ <div class="card"><h2>💲 قائمة الأسعار</h2><p class="muted">السعر للجردل (أو الكرتونة) بالوزن المكتوب. عدّل أي وزن أو سعر وهيتحفظ.</p>
+ ${S.products.map(p=>`<div class="item"><div class="t"><b>${esc(p.name)}</b><small>${p.unit==="carton"?"كرتونة":"صافي الوزن (كجم)"}</small></div>${p.unit==="carton"?"":`<input style="width:70px;flex:none;margin:0" type="number" inputmode="decimal" value="${p.kg}" onchange="setKg('${p.id}',this.value)">`}<input style="width:80px;flex:none;margin:0" type="number" inputmode="decimal" value="${p.price}" onchange="setPrice('${p.id}',this.value)"><button class="btn sec sm" style="flex:none" onclick="delProd('${p.id}')">🗑</button></div>`).join("")}
+ <button class="btn sec full" style="margin-top:10px" onclick="prodForm()">+ صنف جديد</button></div>
+ <div class="card"><h2>⚙️ إعدادات التصنيف</h2><p class="muted">التصنيف بيتحسب من مبيعات آخر 30 يوم.</p>
+ <label>A لو المبيعات ≥ (ج)</label><input type="number" inputmode="decimal" value="${S.set.A}" onchange="S.set.A=num(this.value);save()">
+ <label>B لو المبيعات ≥ (ج)</label><input type="number" inputmode="decimal" value="${S.set.B}" onchange="S.set.B=num(this.value);save()">
+ <label>تنبيه الزبون المهمل بعد (أيام)</label><input type="number" inputmode="decimal" value="${S.set.stale}" onchange="S.set.stale=num(this.value)||7;save()"></div>
+ <div class="card"><h2>🧪 بيانات تجريبية</h2><p class="muted">لتجربة التطبيق. هتضيف 4 زبائن وزيارات.</p><button class="btn sec full" onclick="demo()">إضافة بيانات تجريبية</button>
+ <button class="btn red full sm" style="margin-top:10px" onclick="if(confirm('هتمسح كل البيانات؟')&&confirm('متأكد؟ مفيش رجوع.')){localStorage.removeItem(K);load();render()}">مسح كل البيانات</button></div>`;
+}
+function setKg(id,v){S.products.find(p=>p.id===id).kg=num(v);save()}
+function setPrice(id,v){S.products.find(p=>p.id===id).price=num(v);save()}
+function delProd(id){if(confirm("حذف الصنف من القائمة؟ المبيعات القديمة مش هتتأثر.")){S.products=S.products.filter(p=>p.id!==id);save();render()}}
+function prodForm(){modal(`<h3>صنف جديد</h3><label>الاسم</label><input id="n_name"><div class="row"><div><label>الوزن (كجم)</label><input id="n_kg" type="number" inputmode="decimal"></div><div><label>السعر (ج)</label><input id="n_price" type="number" inputmode="decimal"></div></div><div class="row" style="margin-top:14px"><button class="btn" onclick="saveProd()">حفظ</button><button class="btn sec" onclick="modal('')">إلغاء</button></div>`)}
+function saveProd(){const n=$("#n_name").value.trim();if(!n)return;S.products.push({id:uid(),name:n,kg:num($("#n_kg").value),price:num($("#n_price").value),unit:"bucket"});save();modal("");render()}
+function exportData(){const b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mandoub-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove()}
+function importData(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.customers)throw 0;if(confirm("هيستبدل البيانات الحالية. كمل؟")){S=d;save();load();render();alert("تم الاسترجاع")}}catch(e){alert("الملف مش صالح")}};r.readAsText(f)}
+function demo(){
+ const t=today(),dd=n=>dstr(new Date(Date.now()-n*864e5)),w=dow(t);
+ const m=[["أبو علي","بقالة الأمل","01012345601","شارع الجلاء","خيار",[6,2]],["حاج محمود","سوبر ماركت النور","01012345602","سوق الجملة","لفت",[w,6]],["أم أحمد","محل الصفا","01012345603","ش المحطة","زيتون",[w,1]],["سعيد","كشك البركة","01012345604","الترعة","جزر",[0,3]]];
+ m.forEach((x,i)=>{const id=uid();S.customers.push({id,name:x[0],shop:x[1],phone:x[2],address:x[3],photo:"",days:x[5],clsManual:"",opening:i==2?200:0});
+  [20,12,5].forEach(n=>S.visits.push({id:uid(),cid:id,date:dd(n+i*3),done:true,product:x[4],buckets:3-i%2+1,weight:15,sale:(4-i)*900,cash:(4-i)*700,emptyBack:2,fullBack:0,note:""}))});
+ save();render();
+}
+
+// ---- المخزون
+function fp(x){return S.products.find(p=>p.id===x.pid)||S.products.find(p=>p.name===x.name)}
+function stockAdj(items,sign){(items||[]).forEach(x=>{const p=fp(x);if(p&&p.stock!=null&&p.stock!=="")p.stock=Math.round((num(p.stock)+sign*num(x.qty))*100)/100})}
+function stockState(p){if(p.stock==null||p.stock==="")return"";if(num(p.stock)<=0)return"out";if(num(p.min)>0&&num(p.stock)<=num(p.min))return"low";return"ok"}
+function lowList(){return S.products.filter(p=>["out","low"].includes(stockState(p)))}
+function setStock(id,v){const p=S.products.find(x=>x.id===id);p.stock=String(v).trim()===""?null:num(v);save();render()}
+function setMin(id,v){S.products.find(x=>x.id===id).min=num(v);save();render()}
+// ================= الفواتير والحسابات =================
+let iv="home",ivQ="",ivFrom="",ivTo="",rpFrom="",rpTo="",rpType="sales",invItems=[],rpShown=false;
+function viewInv(){
+ const tot=S.customers.reduce((a,c)=>a+Math.max(0,balance(c.id)),0);
+ const back=iv==="home"?"":`<button class="btn sec sm noprint" style="margin-bottom:10px" onclick="iv='home';render()">← رجوع</button>`;
+ if(iv==="home")return `<h2 style="margin:4px 0 12px">حفظ الفواتير والحسابات</h2>
+ <div class="grid">
+ <button class="hbtn" onclick="retForm()"><b>↩️</b>اضافة مرتجع</button>
+ <button class="hbtn" onclick="iv='list';render()"><b>🔍</b>بحث الفواتير</button>
+ <button class="hbtn" onclick="iv='prod';ivQ='';render()"><b>📦</b>الأصناف في المخزن${lowList().length?`<small style="color:#c0392b">⚠️ ${lowList().length} تنبيه</small>`:""}</button>
+ <button class="hbtn" onclick="go('cust')"><b>👥</b>العملاء</button>
+ <button class="hbtn" onclick="iv='debt';render()"><b>💰</b>التحصيل والمديونية<small class="muted">${fmt(tot)} ج</small></button>
+ <button class="hbtn" onclick="iv='report';rpShown=false;render()"><b>📊</b>تقرير مبيعات</button>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>آخر الفواتير</h2>${invRows(S.invoices.slice().reverse().slice(0,5))}</div>
+ ${S.returns.length?`<div class="card"><h2>آخر المرتجعات</h2>${S.returns.slice().reverse().slice(0,5).map(r=>{const c=cust(r.cid);return `<div class="item" onclick="retView('${r.id}')"><div class="t"><b>مرتجع · ${esc(c?c.shop||c.name:"محذوف")}</b><small>${r.date} · ${r.items.length} صنف · فارغ ${fmt(num(r.emptyBack))}</small></div><b>${fmt(r.value)}</b></div>`}).join("")}</div>`:""}`;
+ if(iv==="list"){
+  const l=S.invoices.filter(v=>(!ivFrom||v.date>=ivFrom)&&(!ivTo||v.date<=ivTo)&&(!ivQ||((cust(v.cid)||{}).name+" "+(cust(v.cid)||{}).shop+" "+v.no+" "+v.items.map(i=>i.name).join(" ")).includes(ivQ))).reverse();
+  return back+`<div class="card"><h2>بحث الفواتير</h2><input id="iq" placeholder="اسم العميل أو رقم الفاتورة أو صنف" value="${esc(ivQ)}" oninput="ivQ=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=$('#iq');i.focus();i.setSelectionRange(99,99)},300)">
+  <div class="row"><div><label>من تاريخ</label><input type="date" value="${ivFrom}" onchange="ivFrom=this.value;render()"></div><div><label>إلى تاريخ</label><input type="date" value="${ivTo}" onchange="ivTo=this.value;render()"></div></div></div>
+  <div class="card"><h2>${l.length} فاتورة · ${fmt(l.reduce((a,v)=>a+num(v.total),0))} ج</h2>${invRows(l)}</div>`;
+ }
+ if(iv==="prod"){
+  const q=ivQ;const l=S.products.filter(p=>!q||p.name.includes(q));
+  return back+`<div class="card"><h2>الأصناف في المخزن</h2><p class="muted">اكتب الكمية اللي في المخزن (جرادل / كراتين) وحد التنبيه. المخزون بيقل لوحده مع كل فاتورة وبيزيد مع المرتجع. سيب الكمية فاضية لو مش عايز تتابع الصنف.</p><input id="iq" placeholder="ابحث عن صنف" value="${esc(ivQ)}" oninput="ivQ=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=$('#iq');i.focus();i.setSelectionRange(99,99)},300)"></div>
+  <div class="card">${l.map(p=>{const st=stockState(p),sold=prodSold(p.name);return `<div class="item" style="flex-wrap:wrap"><div class="t"><b>${esc(p.name)} ${st==="out"?'<span class="tag debt">خلصان</span>':st==="low"?'<span class="tag" style="background:#fdebd0;color:#9c640c">قليل</span>':""}</b><small>${p.unit==="carton"?"كرتونة":"صافي "+fmt(p.kg)+" كجم"} · اتباع ${fmt(sold.q)}</small></div><div style="flex-basis:100%;display:flex;gap:8px;align-items:center"><small>في المخزن:</small><input type="number" inputmode="decimal" value="${p.stock==null?"":p.stock}" placeholder="—" onchange="setStock('${p.id}',this.value)" style="margin:0;width:90px"><small>نبّهني عند:</small><input type="number" inputmode="decimal" value="${p.min||""}" placeholder="0" onchange="setMin('${p.id}',this.value)" style="margin:0;width:80px"></div></div>`}).join("")||'<div class="empty">لا يوجد</div>'}</div>`;
+ }
+ if(iv==="debt"){
+  const l=S.customers.filter(c=>balance(c.id)>0.001).sort((a,b)=>balance(b.id)-balance(a.id));
+  return back+`<div class="stat warn" style="margin-bottom:12px"><span>إجمالي المديونية</span><b>${fmt(tot)} ج</b></div><div class="card"><h2>التحصيل والمديونية</h2>${l.map(c=>`<div class="item"><div class="t" onclick="openCust('${c.id}')"><b>${esc(c.shop||c.name)}</b><small>${esc(c.name)}${c.phone?" · "+esc(c.phone):""}</small></div><b style="color:#c0392b">${fmt(balance(c.id))}</b><button class="btn sm" onclick="payForm('${c.id}')">تحصيل</button></div>`).join("")||'<div class="empty">مفيش مديونيات 🎉</div>'}</div>`;
+ }
+ if(iv==="report"){
+  return back+`<div class="card noprint"><h2>تقرير مبيعات</h2>
+  <label>النوع</label><select onchange="rpType=this.value"><option value="sales">مبيعات</option></select>
+  <div class="row"><div><label>من تاريخ</label><input type="date" value="${rpFrom||today().slice(0,8)+"01"}" id="rf" onchange="rpFrom=this.value"></div><div><label>إلى تاريخ</label><input type="date" value="${rpTo||today()}" id="rt" onchange="rpTo=this.value"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="showReport()">عرض التقرير</button><button class="btn sec" onclick="iv='home';render()">إلغاء</button></div></div>
+  <div id="rpOut">${rpShown?reportHTML():""}</div>
+  ${rpShown?`<div class="row noprint"><button class="btn" onclick="printHTML(reportHTML())">فتح PDF / طباعة</button><button class="btn sec" onclick="shareReport()">إرسال</button></div><p class="muted noprint">PDF: من شاشة الطباعة اختار «حفظ كـ PDF».</p>`:""}`;
+ }
+}
+function prodSold(name){let q=0,v=0;S.invoices.forEach(i=>i.items.forEach(x=>{if(x.name===name){q+=num(x.qty);v+=num(x.qty)*num(x.price)}}));return{q,v}}
+function invRows(l){return l.length?l.map(v=>{const c=cust(v.cid);return `<div class="item" onclick="invView('${v.id}')"><div class="t"><b>فاتورة ${v.no} · ${esc(c?c.shop||c.name:"محذوف")}</b><small>${v.date} · ${v.items.length} صنف · مدفوع ${fmt(v.paid)}</small></div><b>${fmt(v.total)}</b></div>`}).join(""):'<div class="empty">لا توجد فواتير</div>'}
+function showReport(){rpFrom=$("#rf").value;rpTo=$("#rt").value;rpShown=true;render()}
+function reportData(){
+ const f=rpFrom||today().slice(0,8)+"01",t=rpTo||today(),rows=[],prods={};
+ const add=(date,cid,kind,total,paid,items)=>{rows.push({date,cid,kind,total,paid});items.forEach(i=>{const k=i.name;prods[k]=prods[k]||{q:0,v:0};prods[k].q+=num(i.qty);prods[k].v+=num(i.qty)*num(i.price)})};
+ S.invoices.filter(v=>v.date>=f&&v.date<=t).forEach(v=>add(v.date,v.cid,"فاتورة "+v.no,num(v.total),num(v.paid),v.items));
+ S.returns.filter(v=>v.date>=f&&v.date<=t).forEach(v=>add(v.date,v.cid,"مرتجع",-num(v.value),-num(v.refund),v.items.map(i=>({...i,qty:-num(i.qty)}))));
+ S.visits.filter(v=>v.date>=f&&v.date<=t&&num(v.sale)>0).forEach(v=>add(v.date,v.cid,"زيارة",num(v.sale),num(v.cash),v.items||[]));
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ return{f,t,rows,prods,total:rows.reduce((a,r)=>a+r.total,0),paid:rows.reduce((a,r)=>a+r.paid,0)};
+}
+function reportHTML(){
+ const d=reportData(),nm=id=>{const c=cust(id);return esc(c?c.shop||c.name:"محذوف")};
+ return `<div class="card"><h2 class="ptitle">أولاد الشيخ — تقرير مبيعات</h2><p class="ptitle muted">من ${d.f} إلى ${d.t}</p>
+ <table class="tbl"><tr><th>التاريخ</th><th>العميل</th><th>النوع</th><th>الإجمالي</th><th>المدفوع</th></tr>
+ ${d.rows.map(r=>`<tr><td>${r.date.slice(5)}</td><td>${nm(r.cid)}</td><td>${r.kind}</td><td>${fmt(r.total)}</td><td>${fmt(r.paid)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">لا توجد مبيعات في الفترة</td></tr>'}
+ <tr><th colspan="3">الإجمالي</th><th>${fmt(d.total)}</th><th>${fmt(d.paid)}</th></tr></table>
+ <p><b>المتبقي (آجل الفترة): ${fmt(d.total-d.paid)} ج</b></p>
+ ${Object.keys(d.prods).length?`<h2 style="margin-top:14px">حسب الصنف</h2><table class="tbl"><tr><th>الصنف</th><th>الكمية</th><th>القيمة</th></tr>${Object.keys(d.prods).sort((a,b)=>d.prods[b].v-d.prods[a].v).map(k=>`<tr><td>${esc(k)}</td><td>${fmt(d.prods[k].q)}</td><td>${fmt(d.prods[k].v)}</td></tr>`).join("")}</table>`:""}</div>`;
+}
+function printHTML(h){$("#printArea").innerHTML=h;window.print()}
+function shareReport(){const d=reportData();const t=`أولاد الشيخ - تقرير مبيعات\nمن ${d.f} إلى ${d.t}\nعدد العمليات: ${d.rows.length}\nالإجمالي: ${fmt(d.total)} ج\nالمدفوع: ${fmt(d.paid)} ج\nالمتبقي: ${fmt(d.total-d.paid)} ج`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else modal(`<h3>نص التقرير</h3><textarea rows="7" onfocus="this.select()">${esc(t)}</textarea><button class="btn sec full" style="margin-top:10px" onclick="modal('')">إغلاق</button>`)}
+
+// ---- فاتورة جديدة
+function invForm(pre){
+ invItems=[];
+ modal(`<h3>فاتورة جديدة</h3>
+ <label>اسم العميل</label><select id="i_c" onchange="$('#i_new').style.display=this.value==='new'?'block':'none'"><option value="">اختار العميل...</option>${S.customers.map(c=>`<option value="${c.id}">${esc(c.shop||c.name)} — ${esc(c.name)}</option>`).join("")}<option value="new">+ عميل جديد</option></select>
+ <input id="i_new" placeholder="اسم العميل / المحل الجديد" style="display:none">
+ <div class="row"><div><label>نوع التاجر</label><select><option>عميل</option></select></div><div><label>تاريخ الفاتورة</label><input id="i_d" type="date" value="${today()}"></div></div>
+ <div class="card" style="margin-top:12px"><h2>إضافة صنف</h2>
+ <label>الصنف</label><select id="i_p" onchange="iPick()"><option value="">اختار الصنف...</option>${S.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.unit==="carton"?"كرتونة":"صافي "+fmt(p.kg)+" كجم"}</option>`).join("")}</select>
+ <div class="row"><div><label>الكمية</label><input id="i_q" type="number" inputmode="decimal" value="1"></div><div><label>الوزن (كجم)</label><input id="i_kg" type="number" inputmode="decimal"></div><div><label>السعر</label><input id="i_pr" type="number" inputmode="decimal"></div></div>
+ <button class="btn full" style="margin-top:10px" onclick="iAdd()">+ اضف</button></div>
+ <div class="card"><div id="i_tbl"></div></div>
+ <div class="card"><h2>الحساب</h2>
+ <div class="row"><div><label>دفع كام (ج)</label><input id="i_paid" type="number" inputmode="decimal" placeholder="0" oninput="iSum()"></div><div><label>فارغ رجّعه (جردل)</label><input id="i_empty" type="number" inputmode="decimal" placeholder="0" oninput="iSum()"></div></div>
+ <div id="i_sum" class="good" style="margin-top:10px"></div></div>
+ <label>ملاحظة</label><input id="i_note">
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="saveInv()">حفظ الفاتورة</button><button class="btn sec" onclick="modal('')">إلغاء</button></div>`);
+ iDraw();if(pre)$("#i_c").value=pre;
+}
+function iPick(){const p=S.products.find(x=>x.id===$("#i_p").value);$("#i_pr").value=p?p.price:"";$("#i_kg").value=p&&p.unit!=="carton"?p.kg:""}
+function iAdd(){const p=S.products.find(x=>x.id===$("#i_p").value),q=num($("#i_q").value),pr=num($("#i_pr").value);if(!p||q<=0){alert("اختار صنف واكتب الكمية");return}
+ invItems.push({pid:p.id,name:p.name,kg:p.unit==="carton"?0:num($("#i_kg").value),unit:p.unit,qty:q,price:pr});$("#i_p").value="";$("#i_q").value=1;$("#i_pr").value="";$("#i_kg").value="";iDraw()}
+function iDel(i){invItems.splice(i,1);iDraw()}
+function iBk(items){return items.filter(x=>x.unit!=="carton").reduce((a,x)=>a+num(x.qty),0)}
+function iSum(){const tot=invItems.reduce((a,x)=>a+x.qty*x.price,0),paid=Math.min(num($('#i_paid').value),tot),bk=iBk(invItems),er=num($('#i_empty').value);
+ $('#i_sum').innerHTML=`الإجمالي: <b>${fmt(tot)}</b> ج<br>دفع: <b>${fmt(paid)}</b> ج<br>باقي: <b>${fmt(tot-paid)}</b> ج<br>عليه فارغ: <b>${fmt(Math.max(0,bk-er))}</b> جردل (من ${fmt(bk)} جردل في الفاتورة)`}
+function iDraw(){const tot=invItems.reduce((a,x)=>a+x.qty*x.price,0);
+ $("#i_tbl").innerHTML=invItems.length?`<table class="tbl"><tr><th>#</th><th>الصنف</th><th>الوزن</th><th>الكمية</th><th>السعر</th><th>الاجمالي</th><th></th></tr>${invItems.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td><input type="number" inputmode="decimal" value="${x.unit==="carton"?"":x.kg}" ${x.unit==="carton"?"disabled":""} onchange="invItems[${i}].kg=num(this.value)" style="width:56px;padding:6px;margin:0"></td><td>${fmt(x.qty)}</td><td>${fmt(x.price)}</td><td>${fmt(x.qty*x.price)}</td><td><button class="btn sec sm" onclick="iDel(${i})">✕</button></td></tr>`).join("")}<tr><th colspan="5">الإجمالي</th><th colspan="2">${fmt(tot)} ج</th></tr></table>`:'<div class="muted">لسه مفيش أصناف في الفاتورة</div>';
+ iSum()}
+function saveInv(){
+ let cid=$("#i_c").value;if(!cid){alert("اختار العميل");return}
+ if(!invItems.length){alert("ضيف صنف واحد على الأقل");return}
+ if(cid==="new"){const n=$("#i_new").value.trim();if(!n){alert("اكتب اسم العميل");return}const c={id:uid(),name:n,shop:n,phone:"",address:"",photo:"",days:[],clsManual:"",opening:0};S.customers.push(c);cid=c.id}
+ const total=invItems.reduce((a,x)=>a+x.qty*x.price,0);
+ S.invSeq++;const inv={id:uid(),no:S.invSeq,cid,date:$("#i_d").value||today(),items:invItems.map(x=>({...x})),total,paid:Math.min(num($("#i_paid").value),total),emptyBack:num($("#i_empty").value),note:$("#i_note").value.trim()};
+ S.invoices.push(inv);stockAdj(inv.items,-1);save();invView(inv.id);render();
+}
+function invView(id){
+ const v=S.invoices.find(x=>x.id===id);if(!v)return;const c=cust(v.cid)||{name:"محذوف"};
+ modal(`<h3>فاتورة رقم ${v.no}</h3>
+ <div class="card"><div>👤 ${esc(c.shop||c.name)} ${c.shop&&c.name?"— "+esc(c.name):""}</div><div style="margin-top:6px">📅 ${v.date}</div>${v.note?`<div style="margin-top:6px">📝 ${esc(v.note)}</div>`:""}</div>
+ <div class="card">${invTable(v)}<div style="margin-top:10px">${invStatus(v)}</div><p class="muted">إجمالي مديونية العميل: ${fmt(balance(v.cid))} ج · إجمالي فوارغ عليه: ${fmt(emptiesOwed(v.cid))} جردل</p></div>
+ <div class="row"><button class="btn" onclick="printInv('${id}')">فتح PDF / طباعة</button><button class="btn sec" onclick="payForm('${v.cid}')">تحصيل</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn sec" onclick="modal('')">إغلاق</button><button class="btn red sm" onclick="delInv('${id}')">حذف</button></div>`);
+}
+function invOwedEmpty(v){return Math.max(0,iBk(v.items)-num(v.emptyBack))}
+function emptiesOwed(id){return S.visits.filter(v=>v.cid===id).reduce((a,v)=>a+num(v.buckets)-num(v.emptyBack)-num(v.fullBack),0)+S.invoices.filter(v=>v.cid===id).reduce((a,v)=>a+iBk(v.items)-num(v.emptyBack),0)-S.returns.filter(r=>r.cid===id).reduce((a,r)=>a+iBk(r.items)+num(r.emptyBack),0)}
+function totalEmpties(){return S.customers.reduce((a,c)=>a+Math.max(0,emptiesOwed(c.id)),0)}
+function invStatus(v){return `<table class="tbl"><tr><td>الإجمالي</td><td><b>${fmt(v.total)} ج</b></td></tr><tr><td>دفع</td><td><b>${fmt(v.paid)} ج</b></td></tr><tr><td>باقي</td><td><b>${fmt(v.total-v.paid)} ج</b></td></tr><tr><td>فارغ رجّعه</td><td><b>${fmt(num(v.emptyBack))} جردل</b></td></tr><tr><td>عليه فارغ</td><td><b>${fmt(invOwedEmpty(v))} جردل</b></td></tr></table>`}
+function invTable(v){return `<table class="tbl"><tr><th>#</th><th>الصنف</th><th>الوزن</th><th>الكمية</th><th>السعر</th><th>الاجمالي</th></tr>${v.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.unit==="carton"||!x.kg?"—":fmt(x.kg)+" كجم"}</td><td>${fmt(x.qty)}</td><td>${fmt(x.price)}</td><td>${fmt(x.qty*x.price)}</td></tr>`).join("")}<tr><th colspan="5">الإجمالي</th><th>${fmt(v.total)}</th></tr></table>`}
+function printInv(id){const v=S.invoices.find(x=>x.id===id),c=cust(v.cid)||{name:"محذوف"};
+ printHTML(`<h2 class="ptitle">أولاد الشيخ</h2><h3 class="ptitle">فاتورة رقم ${v.no}</h3><p>العميل: ${esc(c.shop||c.name)}${c.phone?" — "+esc(c.phone):""}<br>التاريخ: ${v.date}</p>${invTable(v)}<br>${invStatus(v)}<p>إجمالي مديونية العميل: ${fmt(balance(v.cid))} ج · إجمالي فوارغ عليه: ${fmt(emptiesOwed(v.cid))} جردل</p>`)}
+function delInv(id){if(confirm("حذف الفاتورة؟ هتتشال من حساب العميل.")){stockAdj((S.invoices.find(x=>x.id===id)||{}).items,1);S.invoices=S.invoices.filter(x=>x.id!==id);save();modal("");render()}}
+
+// ---- مرتجع
+let retItems=[];
+function retForm(pre){
+ retItems=[];
+ modal(`<h3>اضافة مرتجع</h3>
+ <label>العميل</label><select id="r_c"><option value="">اختار العميل...</option>${S.customers.map(c=>`<option value="${c.id}">${esc(c.shop||c.name)} — ${esc(c.name)}</option>`).join("")}</select>
+ <label>التاريخ</label><input id="r_d" type="date" value="${today()}">
+ <div class="card" style="margin-top:12px"><h2>بضاعة مرتجعة (لو فيه)</h2>
+ <label>الصنف</label><select id="r_p" onchange="rPick()"><option value="">اختار الصنف...</option>${S.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>
+ <div class="row"><div><label>الكمية</label><input id="r_q" type="number" inputmode="decimal" value="1"></div><div><label>سعر الوحدة</label><input id="r_pr" type="number" inputmode="decimal"></div></div>
+ <button class="btn full" style="margin-top:10px" onclick="rAdd()">+ اضف</button><div id="r_tbl" style="margin-top:10px"></div></div>
+ <div class="row"><div><label>جرادل فاضية مرتجعة</label><input id="r_e" type="number" inputmode="decimal" placeholder="0" oninput="rSum()"></div><div><label>فلوس رجّعتها للعميل (ج)</label><input id="r_ref" type="number" inputmode="decimal" placeholder="0" oninput="rSum()"></div></div>
+ <div id="r_sum" class="good" style="margin-top:10px"></div>
+ <label>ملاحظة</label><input id="r_note">
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="saveRet()">حفظ المرتجع</button><button class="btn sec" onclick="modal('')">إلغاء</button></div>`);
+ rDraw();if(pre)$("#r_c").value=pre;
+}
+function rPick(){const p=S.products.find(x=>x.id===$("#r_p").value);$("#r_pr").value=p?p.price:""}
+function rAdd(){const p=S.products.find(x=>x.id===$("#r_p").value),q=num($("#r_q").value);if(!p||q<=0){alert("اختار صنف واكتب الكمية");return}
+ retItems.push({pid:p.id,name:p.name,kg:p.kg,unit:p.unit,qty:q,price:num($("#r_pr").value)});$("#r_p").value="";$("#r_q").value=1;$("#r_pr").value="";rDraw()}
+function rDel(i){retItems.splice(i,1);rDraw()}
+function rDraw(){$("#r_tbl").innerHTML=retItems.length?`<table class="tbl"><tr><th>#</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الاجمالي</th><th></th></tr>${retItems.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.price)}</td><td>${fmt(x.qty*x.price)}</td><td><button class="btn sec sm" onclick="rDel(${i})">✕</button></td></tr>`).join("")}</table>`:'<div class="muted">مفيش بضاعة مرتجعة (ممكن ترجّع فارغ بس)</div>';rSum()}
+function rSum(){const v=retItems.reduce((a,x)=>a+x.qty*x.price,0),ref=num($("#r_ref").value),bk=iBk(retItems),e=num($("#r_e").value);
+ $("#r_sum").innerHTML=`قيمة المرتجع: <b>${fmt(v)}</b> ج<br>الآجل على العميل هيقل بـ: <b>${fmt(v-ref)}</b> ج<br>الفارغ عليه هيقل بـ: <b>${fmt(bk+e)}</b> جردل`}
+function saveRet(){const cid=$("#r_c").value;if(!cid){alert("اختار العميل");return}
+ const e=num($("#r_e").value);if(!retItems.length&&e<=0){alert("ضيف بضاعة أو عدد فارغ");return}
+ const value=retItems.reduce((a,x)=>a+x.qty*x.price,0),r={id:uid(),cid,date:$("#r_d").value||today(),items:retItems.map(x=>({...x})),value,refund:num($("#r_ref").value),emptyBack:e,note:$("#r_note").value.trim()};
+ S.returns.push(r);stockAdj(r.items,1);save();retView(r.id);render()}
+function retView(id){const r=S.returns.find(x=>x.id===id);if(!r)return;const c=cust(r.cid)||{name:"محذوف"};
+ modal(`<h3>مرتجع · ${r.date}</h3><div class="card"><div>👤 ${esc(c.shop||c.name)}</div>${r.note?`<div style="margin-top:6px">📝 ${esc(r.note)}</div>`:""}</div>
+ <div class="card">${r.items.length?`<table class="tbl"><tr><th>#</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الاجمالي</th></tr>${r.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.price)}</td><td>${fmt(x.qty*x.price)}</td></tr>`).join("")}</table>`:'<div class="muted">فارغ فقط</div>'}
+ <table class="tbl" style="margin-top:10px"><tr><td>قيمة المرتجع</td><td><b>${fmt(r.value)} ج</b></td></tr><tr><td>فلوس اترجعت للعميل</td><td><b>${fmt(r.refund)} ج</b></td></tr><tr><td>فارغ مرتجع</td><td><b>${fmt(num(r.emptyBack))} جردل</b></td></tr></table>
+ <p class="muted">مديونية العميل الحالية: ${fmt(balance(r.cid))} ج · فوارغ عليه: ${fmt(emptiesOwed(r.cid))} جردل</p></div>
+ <div class="row"><button class="btn sec" onclick="modal('')">إغلاق</button><button class="btn red sm" onclick="delRet('${id}')">حذف</button></div>`)}
+function delRet(id){if(confirm("حذف المرتجع؟")){stockAdj((S.returns.find(x=>x.id===id)||{}).items,-1);S.returns=S.returns.filter(x=>x.id!==id);save();modal("");render()}}
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+render();
+</script>
+</body>
+</html>
