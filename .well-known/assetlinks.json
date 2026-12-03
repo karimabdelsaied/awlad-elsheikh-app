@@ -1,0 +1,8 @@
+[{
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {
+                  "namespace": "android_app",
+                  "package_name": "io.github.karimabdelsaied.twa",
+                  "sha256_cert_fingerprints": ["C7:42:B4:6D:0B:FD:39:E3:D9:B2:B6:98:72:81:85:CA:17:A7:14:3D:17:4A:05:59:44:61:F4:6F:FF:91:FF:2C"]
+        }
+}]
